@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import axios from 'axios';
 
@@ -10,7 +9,7 @@ export default function AddItemForm({ onAdd }) {
     if (!name) return;
 
     try {
-      const res = await axios.post('http://localhost:5000/api/items', { name });
+      const res = await axios.post('https://capstoneproject1-backend.onrender.com/api/items', { name });
       onAdd(res.data);
       setName('');
     } catch (err) {
