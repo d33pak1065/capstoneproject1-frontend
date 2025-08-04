@@ -1,23 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import ItemList from './components/ItemList';
+import AddItemForm from './components/AddItemForm';
 
 function App() {
+  const [items, setItems] = useState([]);
+
+  // Fetch all items from backend
+  useEffect(() => {
+    axios.get('http://localhost:5000/api/items')
+      .then(res => setItems(res.data))
+      .catch(err => console.error('Error fetching items:', err));
+  }, []);
+
+  // Add new item to list
+  const addItem = newItem => {
+    setItems(prev => [newItem, ...prev]);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>Capstone Items</h1>
+      <AddItemForm onAdd={addItem} />
+      <ItemList items={items} />
     </div>
   );
 }
